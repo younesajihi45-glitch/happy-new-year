@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>my everything</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 65, 108, 0.55), transparent 55%),
+        linear-gradient(180deg, #5a0b1d 0%, #2b040d 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .lock-screen {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .heart-bg {
+      font-size: 210px;
+      line-height: 1;
+      color: rgba(220, 38, 78, 0.45);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -56%);
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 0 35px rgba(255, 50, 95, 0.45));
+      z-index: -1;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 26px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .pass-input {
+      width: 100%;
+      height: 58px;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 190, 205, 0.65);
+      background: rgba(88, 12, 29, 0.72);
+      color: #fff;
+      font-size: 1.35rem;
+      text-align: center;
+      letter-spacing: 6px;
+      outline: none;
+      margin-bottom: 16px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .unlock-btn {
+      width: 100%;
+      height: 56px;
+      border: 2px solid rgba(255, 190, 205, 0.55);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #8f1d35, #4d0918);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .unlock-btn:active { transform: scale(0.97); }
+
+    .error {
+      margin-top: 12px;
+      min-height: 22px;
+      color: #ffd1dc;
+      font-size: 0.9rem;
+    }
+
+    .gift-screen {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(45, 6, 16, 0.85);
+      border: 1px solid rgba(255, 185, 200, 0.35);
+      border-radius: 22px;
+      padding: 28px 22px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .gift-screen.active { display: block; }
+    .gift-screen h1 { font-size: 1.7rem; margin-bottom: 10px; }
+    .gift-screen p { line-height: 1.6; color: #ffe4ea; margin-bottom: 16px; }
+    video { width: 100%; border-radius: 14px; }
+  </style>
+</head>
+<body>
+  <div class="lock-screen" id="lockScreen">
+    <div class="heart-bg">♥</div>
+    <div class="subtitle">❤️ my everything</div>
+
+    <div class="label">Password</div>
+    <input
+      id="passwordInput"
+      class="pass-input"
+      type="password"
+      placeholder="••••"
+      autocomplete="off"
+    />
+    <button class="unlock-btn" id="unlockBtn" type="button">💕 Unlock 💕</button>
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <div class="gift-screen" id="giftScreen">
+    <h1>I LOVE YOU-JE T’AIME-كنبغي❤️</h1>
+    <p> حبيبتي امنية, يا أحسن أمنية وقعات ليا في 2024!♥️
+مع هاد العام اللي غادي يتسالا وهاد العام الجديد اللي داخل، بغيت غير نقول ليك شكراً من قلبي حيت كنتِ معايا الصراحة وجودك فحياتي هو أحسن هدية، وكل نهار كيدوز كنحس براسي كنبغيك أكثر من اللي قبلو
+العام اللي فات دوزنا فيه بزاف ديال اللحظات اللي ما كيتنساوش؛ ضحكاتنا، هضرتنا اللي ما كتساليش، وحتى دوك التفاصيل الصغار اللي كيعرفوهم غير حنا ومنساوش مضاربة و العصبية لكنكون فيها وخا هكاك هاد مشاكيل لكطراو كيخليونا نصلحو بزاف د الحوايج لخيبين فينا او كنزيدو نبغيو بعضياتنا كتر من لول . وواخا كيجيو شي نهارات ثقال ولا مقلقين، غير كنشوفك ولا كنسمع صوتك كيتبدل كلشي وكيرتاح بالي.
+فهاد العام الجديد كنوعدك نبقى ديما حدّاك، ضهرك وسندك، وديما غادي نتهلا فيك. الله يجعلو عام زوين علينا بجوج، عام ديال الراحة، الفرحة، ونحقّقو فيه كاع داكشي اللي كنتمناوه.
+عام سعيد أحبيبتي، وكنبغيك بزاف بزاف ونتي عارفة!♥️♥️.</p>
+    <!-- Zid video.mp4 f nafss dossier ila bghiti t-ban hna -->
+    <!-- <video https://youtube.com/shorts/tLwzQGQIqNw?si=Ocm_HdJO3ahit6N8 > -->
+  </div>
+
+  <script>
+    const SECRET_PASSWORD = "2024/05/25"; // Bddel had l-mot de passe b li bghiti
+    const input = document.getElementById("passwordInput");
+    const btn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const lockScreen = document.getElementById("lockScreen");
+    const giftScreen = document.getElementById("giftScreen");
+
+    function unlock() {
+      if (input.value.trim() === SECRET_PASSWORD) {
+        lockScreen.style.display = "none";
+        giftScreen.classList.add("active");
+      } else {
+        errorMsg.textContent = "Password ghalet, 3awd jرب.";
+      }
+    }
+
+    btn.addEventListener("click", unlock);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+  </script>
+</body>
+</html>
